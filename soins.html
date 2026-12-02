@@ -177,6 +177,11 @@
             .care-card { transition: none; }
             .modal-panel { animation: none; }
         }
+        .gift-care-choice { border-width: 2px; cursor: pointer; transition: background .15s, border-color .15s; }
+        .gift-care-choice[aria-pressed="false"] { border-color: #CCB7A5; background: white; }
+        .gift-care-choice[aria-pressed="true"] { border-color: #9D5B38; background: #F3E9E1; }
+        .gift-care-choice:hover { border-color: #9D5B38; }
+        .gift-care-choice:focus-visible { outline: 3px solid #9D5B38; outline-offset: 4px; }
     </style>
     <link rel="stylesheet" href="site-header.css?v=20261031-center">
     <script src="site-header.js" defer></script>
@@ -341,25 +346,25 @@
                     <p class="text-[#5E2B0A] leading-relaxed mb-8">Vous choisissez votre durée. Nous construisons ensemble le massage qui vous ressemble, selon vos envies et vos besoins du moment.</p>
 
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-10 max-w-md mx-auto lg:max-w-none">
-                        <div class="rounded-2xl border border-[#CCB7A5] bg-white p-5">
+                        <button type="button" data-gift-service="cible" aria-pressed="false" class="gift-care-choice text-left w-full rounded-2xl border border-[#CCB7A5] bg-white p-5">
                             <p class="text-xs font-bold uppercase tracking-[.14em] text-[#9D5B38] mb-2">Le Ciblé</p>
                             <p class="font-serif text-3xl text-[#230903] mb-1">45 min</p>
                             <p class="text-2xl font-bold text-[#5E2B0A] mb-3">55 €</p>
                             <p class="text-sm leading-relaxed text-[#5E2B0A]">Un travail approfondi sur 2 à 3 zones choisies ensemble.</p>
-                        </div>
-                        <div class="rounded-2xl border-2 border-[#9D5B38] bg-[#F3E9E1] p-5 relative">
+                        </button>
+                        <button type="button" data-gift-service="equilibre" aria-pressed="true" class="gift-care-choice text-left w-full rounded-2xl border-2 border-[#9D5B38] bg-[#F3E9E1] p-5 relative">
                             <span class="absolute -top-3 left-5 bg-[#9D5B38] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Le plus populaire</span>
                             <p class="text-xs font-bold uppercase tracking-[.14em] text-[#9D5B38] mb-2">L’Équilibre</p>
                             <p class="font-serif text-3xl text-[#230903] mb-1">1 h</p>
                             <p class="text-2xl font-bold text-[#5E2B0A] mb-3">70 €</p>
                             <p class="text-sm leading-relaxed text-[#5E2B0A]">Une séance équilibrée, personnalisée selon les tensions du moment.</p>
-                        </div>
-                        <div class="rounded-2xl border border-[#CCB7A5] bg-white p-5">
+                        </button>
+                        <button type="button" data-gift-service="plenitude" aria-pressed="false" class="gift-care-choice text-left w-full rounded-2xl border border-[#CCB7A5] bg-white p-5">
                             <p class="text-xs font-bold uppercase tracking-[.14em] text-[#9D5B38] mb-2">La Plénitude</p>
                             <p class="font-serif text-3xl text-[#230903] mb-1">1 h 30</p>
                             <p class="text-2xl font-bold text-[#5E2B0A] mb-3">100 €</p>
                             <p class="text-sm leading-relaxed text-[#5E2B0A]">Un massage complet pour une détente profonde et durable.</p>
-                        </div>
+                        </button>
                     </div>
 
                     <div class="border-t border-[#CCB7A5] pt-9">
@@ -375,7 +380,7 @@
 
                         <div class="flex flex-col sm:flex-row gap-3">
                             <a href="https://reservation.vannahrituals.fr/" class="inline-flex items-center justify-center bg-[#230903] text-white px-7 py-3.5 rounded-full font-bold hover:opacity-90 transition">Découvrir la réservation</a>
-                            <a href="https://reservation.vannahrituals.fr/cadeaux" class="inline-flex items-center justify-center border-2 border-[#5E2B0A] text-[#5E2B0A] px-7 py-3 rounded-full font-bold hover:bg-[#5E2B0A] hover:text-white transition">Offrir ce massage</a>
+                            <a data-gift-link href="https://reservation.vannahrituals.fr/cadeaux?service=equilibre" class="inline-flex items-center justify-center border-2 border-[#5E2B0A] text-[#5E2B0A] px-7 py-3 rounded-full font-bold hover:bg-[#5E2B0A] hover:text-white transition">Offrir ce massage</a>
                         </div>
                         <p class="text-sm text-[#5E2B0A] mt-3">Bon cadeau valable 12 mois à compter de l’achat.</p>
                     </div>
@@ -411,25 +416,25 @@
                     <p class="text-[#5E2B0A] leading-relaxed mb-8">Choisissez le temps que vous souhaitez vous accorder. Le soin et le massage qui l’accompagne s’adaptent ensuite à vos besoins et à vos envies du moment.</p>
 
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-9 max-w-md mx-auto lg:max-w-none">
-                        <div class="rounded-2xl border border-[#CCB7A5] bg-white p-5">
+                        <button type="button" data-gift-service="fraicheur" aria-pressed="false" class="gift-care-choice text-left w-full rounded-2xl border border-[#CCB7A5] bg-white p-5">
                             <p class="text-xs font-bold uppercase tracking-[.14em] text-[#9D5B38] mb-2">La Fraîcheur</p>
                             <p class="font-serif text-3xl text-[#230903] mb-1">30 min</p>
                             <p class="text-2xl font-bold text-[#5E2B0A] mb-3">45 €</p>
                             <p class="text-sm leading-relaxed text-[#5E2B0A]">Une pause essentielle pour apporter fraîcheur et confort à votre peau.</p>
-                        </div>
-                        <div class="rounded-2xl border-2 border-[#9D5B38] bg-[#F3E9E1] p-5 relative">
+                        </button>
+                        <button type="button" data-gift-service="harmonie" aria-pressed="true" class="gift-care-choice text-left w-full rounded-2xl border-2 border-[#9D5B38] bg-[#F3E9E1] p-5 relative">
                             <span class="absolute -top-3 left-5 bg-[#9D5B38] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Le plus populaire</span>
                             <p class="text-xs font-bold uppercase tracking-[.14em] text-[#9D5B38] mb-2">L’Harmonie</p>
                             <p class="font-serif text-3xl text-[#230903] mb-1">1 h</p>
                             <p class="text-2xl font-bold text-[#5E2B0A] mb-3">70 €</p>
                             <p class="text-sm leading-relaxed text-[#5E2B0A]">Un soin plus complet, qui associe attention portée au visage et massage selon vos envies.</p>
-                        </div>
-                        <div class="rounded-2xl border border-[#CCB7A5] bg-white p-5">
+                        </button>
+                        <button type="button" data-gift-service="absolu" aria-pressed="false" class="gift-care-choice text-left w-full rounded-2xl border border-[#CCB7A5] bg-white p-5">
                             <p class="text-xs font-bold uppercase tracking-[.14em] text-[#9D5B38] mb-2">L’Absolu</p>
                             <p class="font-serif text-3xl text-[#230903] mb-1">1 h 30</p>
                             <p class="text-2xl font-bold text-[#5E2B0A] mb-3">100 €</p>
                             <p class="text-sm leading-relaxed text-[#5E2B0A]">Une parenthèse prolongée, avec davantage de temps consacré au massage et au lâcher-prise.</p>
-                        </div>
+                        </button>
                     </div>
 
                     <div class="border-t border-[#CCB7A5] pt-9">
@@ -447,7 +452,7 @@
 
                         <div class="flex flex-col sm:flex-row gap-3">
                             <a href="https://reservation.vannahrituals.fr/" class="inline-flex items-center justify-center bg-[#230903] text-white px-7 py-3.5 rounded-full font-bold hover:opacity-90 transition">Découvrir la réservation</a>
-                            <a href="https://reservation.vannahrituals.fr/cadeaux" class="inline-flex items-center justify-center border-2 border-[#5E2B0A] text-[#5E2B0A] px-7 py-3 rounded-full font-bold hover:bg-[#5E2B0A] hover:text-white transition">Offrir ce soin</a>
+                            <a data-gift-link href="https://reservation.vannahrituals.fr/cadeaux?service=harmonie" class="inline-flex items-center justify-center border-2 border-[#5E2B0A] text-[#5E2B0A] px-7 py-3 rounded-full font-bold hover:bg-[#5E2B0A] hover:text-white transition">Offrir ce soin</a>
                         </div>
                         <p class="text-sm text-[#5E2B0A] mt-3">Bon cadeau valable 12 mois à compter de l’achat.</p>
                     </div>
@@ -546,7 +551,7 @@
 
                         <div class="flex flex-col sm:flex-row gap-3">
                             <a href="https://reservation.vannahrituals.fr/" class="inline-flex items-center justify-center bg-[#230903] text-white px-7 py-3.5 rounded-full font-bold hover:opacity-90 transition">Découvrir la réservation</a>
-                            <a href="https://reservation.vannahrituals.fr/cadeaux" class="inline-flex items-center justify-center border-2 border-[#5E2B0A] text-[#5E2B0A] px-7 py-3 rounded-full font-bold hover:bg-[#5E2B0A] hover:text-white transition">Offrir ce soin</a>
+                            <a data-gift-link href="https://reservation.vannahrituals.fr/cadeaux?service=aqua" class="inline-flex items-center justify-center border-2 border-[#5E2B0A] text-[#5E2B0A] px-7 py-3 rounded-full font-bold hover:bg-[#5E2B0A] hover:text-white transition">Offrir ce soin</a>
                         </div>
                         <p class="text-sm text-[#5E2B0A] mt-3">Bon cadeau valable 12 mois à compter de l’achat.</p>
                     </div>
@@ -589,6 +594,21 @@
 </footer>
 
     <script>
+        document.addEventListener('click', event => {
+            const choice = event.target.closest('button[data-gift-service]');
+            if (!choice) return;
+            const modal = choice.closest('.care-modal');
+            const giftLink = modal?.querySelector('[data-gift-link]');
+            if (!giftLink) return;
+            modal.querySelectorAll('button[data-gift-service]').forEach(button => {
+                button.setAttribute('aria-pressed', String(button === choice));
+            });
+            const url = new URL(giftLink.href);
+            url.searchParams.set('service', choice.dataset.giftService);
+            giftLink.href = url.href;
+            giftLink.setAttribute('aria-label', 'Offrir ' + choice.querySelector('p').textContent.trim());
+        });
+
         let massageModalTrigger = null;
 
         function openMassageModal() {
